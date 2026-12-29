@@ -132,7 +132,8 @@ export const PROCESS_STEPS: ProcessStep[] = [
 ];
 
 export const BUDGET_OPTIONS = [
-  'Under $2,500',
+  'Under $1000',
+  '$1000 – $2,500',
   '$2,500 – $5,000',
   '$5,000 – $15,000',
   '$15,000+',
