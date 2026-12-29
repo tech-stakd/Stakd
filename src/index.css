@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Six-color STAKD metallic palette */
+  --color-obsidian: #0b0d10;
+  --color-titanium: #1c222b;
+  --color-graphite: #303740;
+  --color-steel-blue: #3d5a80;
+  --color-silver: #8895a5;
+  --color-platinum: #b8c2cc;
+}
+
+:root {
+  color-scheme: dark;
+  --obsidian: #0b0d10;
+  --titanium: #1c222b;
+  --graphite: #303740;
+  --steel-blue: #3d5a80;
+  --silver: #8895a5;
+  --platinum: #b8c2cc;
+
+  /* Translucent glass, border, and shadow tokens derived solely from the 6 brand colors */
+  --surface-glass: rgba(28, 34, 43, 0.84);
+  --surface-glass-solid: rgba(28, 34, 43, 0.97);
+  --surface-panel-glass: rgba(28, 34, 43, 0.72);
+  --border-subtle: rgba(136, 149, 165, 0.2);
+  --border-strong: rgba(136, 149, 165, 0.36);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  background-color: var(--obsidian);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--obsidian);
+  color: var(--platinum);
+  overflow-x: clip;
+  font-feature-settings: "ss01", "cv01";
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Selective Titanium Slate glassmorphism with solid opaque fallback */
+.stakd-glass {
+  background-color: var(--surface-glass-solid);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 20px 48px rgba(11, 13, 16, 0.58), inset 0 1px 0 rgba(184, 194, 204, 0.08);
+}
+
+.stakd-nav-glass {
+  background-color: var(--surface-glass-solid);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .stakd-glass-blur {
+    background-color: var(--surface-panel-glass);
+    -webkit-backdrop-filter: blur(16px) saturate(105%);
+    backdrop-filter: blur(16px) saturate(105%);
+  }
+
+  .stakd-nav-glass.stakd-glass-blur {
+    background-color: var(--surface-glass);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean architectural perspective container for static/reduced-motion layer stack */
+.stakd-perspective {
+  perspective: 1200px;
+}
+
+.stakd-layer-plate {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Crisp accessible focus indicator in Steel Blue / Silver */
+:focus-visible {
+  outline: 2px solid var(--steel-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .stakd-layer-plate {
+    will-change: auto;
+  }
+}

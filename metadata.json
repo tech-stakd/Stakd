@@ -1,0 +1,6 @@
+{
+  "name": "STAKD — We Build, You Grow",
+  "description": "STAKD builds high-performance websites, mobile apps, web applications, and SEO strategies for ambitious businesses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
